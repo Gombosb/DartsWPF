@@ -11,5 +11,11 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
+        <StackPanel>
+            <Image x:Name="kep" Height="200" Width="200"/>
+            <Label/>
+            <Button Click="Kivalasztas" Height="10"/>
+        </StackPanel>
     </Grid>
 </Window>
