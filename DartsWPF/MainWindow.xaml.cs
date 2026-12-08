@@ -87,6 +87,30 @@ namespace DartsWPF
                 MessageBox.Show("Minden mezőt ki kell tölteni!");
             }
         }
+        private void Torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Player)
+            {
+                try
+                {
+                    Player p = dataGrid.SelectedItem as Player;
+                    var response = client.DeleteAsync(url + "/" + p.id).Result;
+                    if (response.IsSuccessStatusCode)
+                    {
+                        MessageBox.Show("Sikeres törlés!");
+                        LoadPlayers();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Hiba történt a törlés során!");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
     }
 }
 
