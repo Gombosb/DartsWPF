@@ -19,6 +19,7 @@
             <TextBox x:Name="kepurl"/>
             <Button Content="Játékos hozzáadása" Click="Hozzaadas"/>
             <Button Content="Törlés" Click="Torles"/>
+            <Button Content="Módosítás" Click="Modositas"/>
         </StackPanel>
         <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="Kivalasztas"/>
     </Grid>

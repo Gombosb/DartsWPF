@@ -111,6 +111,32 @@ namespace DartsWPF
                 }
             }
         }
+
+        private void Modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Player)
+            {
+                Player p = dataGrid.SelectedItem as Player;
+                if (nev.Text != "" && szul.Text != "" && vilag.Text != "" && profil.Text != "" && kepurl.Text != "")
+                {
+                    Player modositott = new Player(p.id, nev.Text, szul.Text, int.Parse(vilag.Text), profil.Text, kepurl.Text);
+                    var response = client.PutAsJsonAsync(url + "/" + p.id, modositott).Result;
+                    if (response.IsSuccessStatusCode)
+                    {
+                        MessageBox.Show("Sikeres módosítás!");
+                        LoadPlayers();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Hiba történt a módosítás során!");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Minden mezőt ki kell tölteni!");
+                }
+            }
+        }
     }
 }
 
